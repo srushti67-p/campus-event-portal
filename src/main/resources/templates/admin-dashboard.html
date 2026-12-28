@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Admin</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<nav><a th:href="@{/events}">Events</a> <a th:href="@{/admin}">Admin</a>
+    <form th:action="@{/logout}" method="post"><button>Log out</button></form></nav>
+
+<h1 th:text="${editId == null ? 'Add event' : 'Edit event'}">Add event</h1>
+<form th:action="@{/admin/events}" th:object="${form}" method="post">
+    <p class="msg" th:each="e : ${#fields.errors('*')}" th:text="${e}"></p>
+    <input type="hidden" name="id" th:value="${editId}">
+    <input th:field="*{title}" placeholder="Title">
+    <textarea th:field="*{description}" placeholder="Description"></textarea>
+    <input th:field="*{venue}" placeholder="Venue">
+    <label>Starts <input type="datetime-local" name="startsAt" th:value="${form.startsAt}" required></label>
+    <label>Register by <input type="datetime-local" name="deadline" th:value="${form.deadline}" required></label>
+    <label>Seats <input type="number" min="1" th:field="*{capacity}"></label>
+    <button>Save event</button>
+</form>
+
+<article th:each="e : ${events}">
+    <h2 th:text="${e.title}"></h2>
+    <a th:href="@{/admin/events/{id}(id=${e.id})}">Edit</a>
+    <a th:href="@{/admin/events/{id}/export(id=${e.id})}">Export participants</a>
+    <form th:action="@{/admin/events/{id}/delete(id=${e.id})}" method="post"><button>Delete</button></form>
+</article>
+</body>
+</html>

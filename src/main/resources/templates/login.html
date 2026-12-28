@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Campus events</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<nav><a th:href="@{/events}">Events</a> <a th:href="@{/my-registrations}">My registrations</a> <a th:href="@{/admin}">Admin</a>
+<form th:action="@{/logout}" method="post"><button>Log out</button></form></nav>
+<p class="msg" th:if="${message}" th:text="${message}"></p>
+<h1>Log in</h1>
+<p th:if="${param.error}">Wrong email or password.</p><p th:if="${param.created}">Account created. Log in now.</p>
+<form th:action="@{/login}" method="post">
+<input name="username" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Log in</button></form>
+<a th:href="@{/signup}">Create an account</a>
+</body></html>

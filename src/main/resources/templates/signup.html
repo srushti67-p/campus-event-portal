@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Campus events</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<nav><a th:href="@{/events}">Events</a> <a th:href="@{/my-registrations}">My registrations</a> <a th:href="@{/admin}">Admin</a>
+<form th:action="@{/logout}" method="post"><button>Log out</button></form></nav>
+<p class="msg" th:if="${message}" th:text="${message}"></p>
+<h1>Sign up</h1>
+<form th:action="@{/signup}" th:object="${form}" method="post">
+<p class="msg" th:each="e : ${#fields.errors('*')}" th:text="${e}"></p>
+<input th:field="*{name}" placeholder="Full name"><input th:field="*{email}" placeholder="College email"><input th:field="*{prn}" placeholder="PRN"><input th:field="*{password}" type="password" placeholder="Password (8+ characters)"><button>Create account</button></form>
+</body></html>

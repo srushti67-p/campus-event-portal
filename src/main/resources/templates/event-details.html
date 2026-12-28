@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Campus events</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<nav><a th:href="@{/events}">Events</a> <a th:href="@{/my-registrations}">My registrations</a> <a th:href="@{/admin}">Admin</a>
+<form th:action="@{/logout}" method="post"><button>Log out</button></form></nav>
+<p class="msg" th:if="${message}" th:text="${message}"></p>
+<h1 th:text="${event.title}"></h1><p th:text="${event.description}"></p>
+<p th:text="'Venue: ' + ${event.venue}"></p>
+<p th:text="'Starts: ' + ${#temporals.format(event.startsAt,'dd MMM yyyy, HH:mm')}"></p>
+<p th:text="'Register by: ' + ${#temporals.format(event.deadline,'dd MMM yyyy, HH:mm')}"></p>
+<p th:text="'Total seats: ' + ${event.capacity}"></p>
+<form th:action="@{/events/{id}/register(id=${event.id})}" method="post"><button>Register</button></form>
+</body></html>
